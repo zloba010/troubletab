@@ -11,10 +11,10 @@
         [data-theme="glass"] { --bg-color: #e2e8f0; --text-color: #2d3748; --primary-color: #2d3748; --accent-color: #4299e1; --panel-bg: rgba(255, 255, 255, 0.15); --input-bg: transparent; --border-color: rgba(255, 255, 255, 0.9); --glass-blur: blur(25px); --glass-border: 1.5px solid rgba(255, 255, 255, 0.8); --shadow-color: rgba(0, 0, 0, 0.08); }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; transition: background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s, opacity 0.5s ease, transform 0.5s ease; }
         body { background-color: var(--bg-color); color: var(--text-color); min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; position: relative; }
-        body.productivity-mode, body.radio-mode { overflow-x: hidden; overflow-y: auto; justify-content: flex-start; padding-top: 90px; padding-bottom: 60px; }
+        body.productivity-mode { overflow-x: hidden; overflow-y: auto; justify-content: flex-start; padding-top: 90px; padding-bottom: 60px; }
         body.only-search-mode { overflow: hidden; }
         body[data-theme="glass"] { background: radial-gradient(circle at 20% 30%, #ffffff 0%, transparent 40%), radial-gradient(circle at 80% 70%, #b8d4e3 0%, transparent 50%), radial-gradient(circle at 50% 50%, #f0f4f8 0%, transparent 60%), linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%); background-size: 150% 150%; animation: glassBG 20s ease-in-out infinite alternate; }
-        body.productivity-mode[data-theme="glass"], body.radio-mode[data-theme="glass"] { background-attachment: fixed; }
+        body.productivity-mode[data-theme="glass"] { background-attachment: fixed; }
         @keyframes glassBG { 0% { background-position: 0% 0%; } 100% { background-position: 100% 100%; } }
         #lightCanvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; display: none; }
         body[data-theme="dark"] #lightCanvas { display: block; }
@@ -30,7 +30,7 @@
         .flashlight.active { filter: drop-shadow(0 0 12px rgba(255, 235, 59, 0.55)); }
         body[data-theme="dark"] .flashlight { display: block; }
         .dynamic-island { position: absolute; top: 20px; left: 50%; transform: translateX(-50%); background-color: var(--panel-bg); color: var(--text-color); border-radius: 40px; padding: 12px 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border: var(--glass-border); box-shadow: 0 8px 32px var(--shadow-color); transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); z-index: 100; min-width: 140px; }
-        body.productivity-mode .dynamic-island, body.radio-mode .dynamic-island { position: fixed; }
+        body.productivity-mode .dynamic-island { position: fixed; }
         body[data-theme="dark"] .dynamic-island { border: 2px solid rgba(230, 213, 195, 0.3); box-shadow: 0 4px 15px var(--shadow-color); }
         body[data-theme="glass"] .time-display { font-size: 1.6rem; font-weight: 700; letter-spacing: 2px; color: #1a202c; }
         .dynamic-island:hover { padding-bottom: 20px; padding-top: 16px; border-radius: 25px; }
@@ -49,9 +49,8 @@
         .date-display { font-size: 0.85rem; opacity: 0; max-height: 0; overflow: hidden; transition: all 0.3s ease; margin-top: 0; }
         .dynamic-island:hover .date-display { opacity: 0.8; max-height: 20px; margin-top: 4px; }
         .dynamic-island.is-tyk .date-display, .dynamic-island.is-tyk .weather-display, .dynamic-island.is-tyk .weather-extended { opacity: 0 !important; max-height: 0 !important; margin: 0 !important; }
-        /* NEW: -webkit-touch-callout отключает iOS-callout при долгом тапе */
         .theme-toggle { position: absolute; top: 20px; right: 20px; background: var(--panel-bg); color: var(--text-color); border: var(--glass-border); border-radius: 50%; width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; cursor: pointer; backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); box-shadow: 0 4px 15px var(--shadow-color); font-size: 1.2rem; z-index: 100; user-select: none; -webkit-user-select: none; touch-action: manipulation; -webkit-touch-callout: none; }
-        body.productivity-mode .theme-toggle, body.radio-mode .theme-toggle, body.only-search-mode .theme-toggle { position: fixed; }
+        body.productivity-mode .theme-toggle, body.only-search-mode .theme-toggle { position: fixed; }
         .theme-toggle:hover { box-shadow: 0 0 20px var(--accent-color); border-color: var(--accent-color); }
         .theme-toggle .press-ring { position: absolute; inset: -4px; width: calc(100% + 8px); height: calc(100% + 8px); pointer-events: none; transform: rotate(-90deg); }
         .theme-toggle .press-ring circle { fill: none; stroke: var(--accent-color); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 144.5; stroke-dashoffset: 144.5; opacity: 0; transition: opacity 0.15s; }
@@ -75,7 +74,10 @@
         .search-btn:hover { background: var(--accent-color); border-color: var(--accent-color); color: #fff; transform: scale(1.05); }
         body[data-theme="glass"] .search-btn { background: transparent; border: 1.5px solid rgba(255, 255, 255, 0.9); color: #1a202c; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
         body[data-theme="glass"] .search-btn:hover { background: rgba(255, 255, 255, 0.2); }
-        .inline-bookmarks { width: 100%; max-height: 0; overflow: hidden; opacity: 0; margin-top: 0; transition: all 0.4s ease; }
+        
+        /* Фикс: обертка для вкладок */
+        .inline-bookmarks { width: 100%; max-height: 0; opacity: 0; margin-top: 0; transition: all 0.4s ease; position: relative; z-index: 10; }
+        .inline-bookmarks-inner { overflow: hidden; padding: 10px; margin: -10px; }
         body.productivity-mode .inline-bookmarks { max-height: 2000px; opacity: 1; margin-top: 24px; }
         .inline-bookmarks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 12px; }
         .inline-bookmark-item { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px 8px; background: var(--panel-bg); border: var(--glass-border); border-radius: 16px; cursor: pointer; text-decoration: none; color: var(--text-color); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); box-shadow: 0 4px 15px var(--shadow-color); transition: all 0.2s; position: relative; }
@@ -83,6 +85,7 @@
         .inline-bookmark-icon { width: 30px; height: 30px; margin-bottom: 6px; border-radius: 8px; object-fit: cover; }
         .inline-bookmark-title { font-size: 0.72rem; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; font-weight: 600; }
         .inline-bookmarks-empty { grid-column: 1 / -1; text-align: center; padding: 20px; opacity: 0.5; font-size: 0.9rem; }
+        
         .scratchpad { width: 100%; max-height: 0; overflow: hidden; opacity: 0; margin-top: 0; transition: all 0.4s ease; }
         body.productivity-mode .scratchpad { max-height: 1000px; opacity: 1; margin-top: 20px; }
         .scratchpad-card { background: var(--panel-bg); border: var(--glass-border); border-radius: 20px; padding: 16px; backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); box-shadow: 0 8px 32px var(--shadow-color); }
@@ -95,47 +98,7 @@
         .scratchpad-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 0.7rem; opacity: 0.5; }
         .scratchpad-clear { background: transparent; border: none; color: var(--text-color); cursor: pointer; font-size: 0.7rem; opacity: 0.7; padding: 2px 6px; border-radius: 4px; }
         .scratchpad-clear:hover { opacity: 1; background: rgba(255, 0, 0, 0.1); color: var(--accent-color); }
-        .radio-player { width: 100%; max-height: 0; overflow: hidden; opacity: 0; margin-top: 0; transition: all 0.4s ease; }
-        body.radio-mode .radio-player { max-height: 3000px; opacity: 1; margin-top: 30px; }
-        .radio-player-card { background: var(--panel-bg); border: var(--glass-border); border-radius: 24px; padding: 24px; backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); box-shadow: 0 8px 32px var(--shadow-color); }
-        .radio-station-display { display: flex; flex-direction: column; align-items: center; margin-bottom: 20px; }
-        .radio-station-icon { width: 88px; height: 88px; border-radius: 20px; background: var(--input-bg); display: flex; align-items: center; justify-content: center; margin-bottom: 12px; box-shadow: 0 4px 15px var(--shadow-color); overflow: hidden; pointer-events: none; }
-        .radio-station-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .radio-station-icon .fallback-emoji { font-size: 2.5rem; }
-        .radio-station-name { font-size: 1.2rem; font-weight: 700; text-align: center; margin-bottom: 4px; }
-        .radio-live-indicator { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 600; opacity: 0; transition: opacity 0.3s; }
-        .radio-live-indicator.playing { opacity: 1; color: var(--accent-color); }
-        .radio-live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-color); animation: pulse 1.5s ease-in-out infinite; }
-        @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.2); } }
-        .radio-controls { display: flex; align-items: center; justify-content: center; gap: 20px; margin-bottom: 18px; }
-        .radio-btn { background: var(--input-bg); border: var(--glass-border); border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-color); font-size: 1.3rem; transition: all 0.2s; }
-        .radio-btn:hover { background: var(--accent-color); color: #fff; border-color: var(--accent-color); transform: scale(1.1); }
-        .radio-btn:active { transform: scale(0.95); }
-        .radio-btn-play { width: 60px; height: 60px; font-size: 1.5rem; }
-        .radio-volume-control { display: flex; align-items: center; gap: 12px; padding: 0 20px; margin-bottom: 24px; }
-        .radio-volume-icon { font-size: 1.2rem; opacity: 0.7; }
-        .radio-volume-slider { flex: 1; height: 6px; border-radius: 3px; background: var(--input-bg); outline: none; -webkit-appearance: none; appearance: none; }
-        .radio-volume-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--accent-color); cursor: pointer; box-shadow: 0 2px 8px var(--shadow-color); }
-        .radio-volume-slider::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--accent-color); cursor: pointer; border: none; box-shadow: 0 2px 8px var(--shadow-color); }
-        .radio-stations-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding: 0 4px; }
-        .radio-stations-title { font-size: 0.9rem; font-weight: 700; opacity: 0.8; letter-spacing: 0.3px; }
-        .radio-stations-count { font-size: 0.75rem; opacity: 0.5; }
-        .radio-stations-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
-        .radio-station-card { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px 10px; background: var(--input-bg); border: 1.5px solid transparent; border-radius: 16px; cursor: pointer; transition: all 0.2s; text-align: center; position: relative; }
-        .radio-station-card:hover { transform: translateY(-2px); border-color: var(--accent-color); box-shadow: 0 6px 18px var(--shadow-color); }
-        .radio-station-card.active { background: var(--accent-color); border-color: var(--accent-color); color: #fff; box-shadow: 0 6px 18px var(--shadow-color); }
-        .radio-station-card.active .radio-station-card-name { color: #fff; }
-        .radio-station-card-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--panel-bg); display: flex; align-items: center; justify-content: center; margin-bottom: 8px; overflow: hidden; flex-shrink: 0; }
-        .radio-station-card.active .radio-station-card-icon { background: rgba(255,255,255,0.2); }
-        .radio-station-card-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .radio-station-card-icon .fallback-emoji { font-size: 1.5rem; }
-        .radio-station-card-name { font-size: 0.78rem; font-weight: 600; line-height: 1.2; color: var(--text-color); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-        .radio-station-card-playing { position: absolute; top: 6px; right: 6px; display: none; align-items: center; gap: 2px; }
-        .radio-station-card.active.playing .radio-station-card-playing { display: flex; }
-        .radio-station-card-playing span { display: inline-block; width: 2px; height: 10px; background: #fff; border-radius: 1px; animation: eqBar 0.8s ease-in-out infinite; }
-        .radio-station-card-playing span:nth-child(2) { animation-delay: 0.2s; height: 14px; }
-        .radio-station-card-playing span:nth-child(3) { animation-delay: 0.4s; height: 8px; }
-        @keyframes eqBar { 0%, 100% { transform: scaleY(0.4); } 50% { transform: scaleY(1); } }
+        
         .actions-row { display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap; justify-content: center; width: 100%; }
         .pill-btn { background: var(--panel-bg); color: var(--text-color); border: var(--glass-border); padding: 12px 24px; border-radius: 25px; font-size: 1rem; font-weight: 600; cursor: pointer; backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); box-shadow: 0 8px 32px var(--shadow-color); display: flex; align-items: center; gap: 10px; transition: all 0.2s; }
         .pill-btn:hover { box-shadow: 0 0 20px var(--accent-color); border-color: var(--accent-color); transform: translateY(-2px); }
@@ -206,22 +169,20 @@
         .continue-reading-arrow { flex: 0 0 auto; font-size: 26px; line-height: 1; color: var(--text-color); opacity: .55; }
         .continue-reading-progress { position: absolute; left: 0; bottom: 0; height: 3px; border-radius: 0 3px 3px 0; background: var(--accent-color); transition: width .35s ease; }
         .footer-credit { position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%); z-index: 100; font-size: 0.85rem; font-weight: 500; text-decoration: none; transition: all 0.3s ease; color: var(--text-color); opacity: 0.7; }
-        body.productivity-mode .footer-credit, body.radio-mode .footer-credit { position: absolute; margin-top: 40px; margin-bottom: 20px; }
+        body.productivity-mode .footer-credit { position: absolute; margin-top: 40px; margin-bottom: 20px; }
         .footer-credit:hover { color: var(--accent-color); opacity: 1; text-shadow: 0 0 8px var(--accent-color); }
-        body.only-search-mode .logo, body.only-search-mode .actions-row, body.only-search-mode .footer-credit, body.only-search-mode .flashlight, body.only-search-mode .toast-notification, body.only-search-mode .inline-bookmarks, body.only-search-mode .scratchpad, body.only-search-mode .radio-player, body.only-search-mode .dynamic-island { display: none !important; }
+        body.only-search-mode .logo, body.only-search-mode .actions-row, body.only-search-mode .footer-credit, body.only-search-mode .flashlight, body.only-search-mode .toast-notification, body.only-search-mode .inline-bookmarks, body.only-search-mode .scratchpad, body.only-search-mode .dynamic-island { display: none !important; }
         body.only-search-mode .main-container { justify-content: center; min-height: 100vh; }
         body.only-search-mode .search-wrapper { max-width: 700px; }
-        body.zen-mode .logo, body.zen-mode .dynamic-island, body.zen-mode .actions-row, body.zen-mode .theme-toggle, body.zen-mode .footer-credit, body.zen-mode .flashlight, body.zen-mode .toast-notification, body.zen-mode .inline-bookmarks, body.zen-mode .scratchpad, body.zen-mode .radio-player { opacity: 0 !important; pointer-events: none !important; transform: translateY(-15px) scale(0.98) !important; }
+        body.zen-mode .logo, body.zen-mode .dynamic-island, body.zen-mode .actions-row, body.zen-mode .theme-toggle, body.zen-mode .footer-credit, body.zen-mode .flashlight, body.zen-mode .toast-notification, body.zen-mode .inline-bookmarks, body.zen-mode .scratchpad { opacity: 0 !important; pointer-events: none !important; transform: translateY(-15px) scale(0.98) !important; }
         body.zen-mode .search-wrapper { box-shadow: 0 0 40px var(--shadow-color), 0 0 0 1px transparent; }
         @media (max-width: 600px) {
             .logo { font-size: 2.5rem; }
-            /* NEW: единая строка поиска вместо трёхэтажной колонки */
             .search-wrapper { flex-direction: row; border-radius: 30px; padding: 5px 7px; gap: 2px; }
             .engine-select { padding: 8px 6px; font-size: 0.85rem; max-width: 100px; flex-shrink: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; border-bottom: none; }
             .search-input { width: auto; min-width: 0; flex: 1; text-align: left; font-size: 0.95rem; padding: 8px 4px; }
             .search-btn { width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; }
             .search-btn svg { width: 17px; height: 17px; }
-            /* END NEW */
             .bookmarks-grid, .inline-bookmarks-grid { grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); }
             .footer-credit { bottom: 10px; font-size: 0.75rem; }
             .toast-notification { bottom: 50px; right: auto; left: 50%; transform: translateX(-50%) translateY(20px) scale(0.95); }
@@ -241,16 +202,6 @@
             .continue-reading-cover { width: 38px; height: 50px; font-size: 17px; }
             .continue-reading-title { font-size: 14px; }
             .continue-reading-meta { font-size: 11px; }
-            .radio-player-card { padding: 18px; }
-            .radio-station-icon { width: 72px; height: 72px; }
-            .radio-station-name { font-size: 1.05rem; }
-            .radio-controls { gap: 15px; }
-            .radio-btn { width: 45px; height: 45px; font-size: 1.2rem; }
-            .radio-btn-play { width: 55px; height: 55px; font-size: 1.4rem; }
-            .radio-stations-list { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
-            .radio-station-card { padding: 12px 8px; }
-            .radio-station-card-icon { width: 40px; height: 40px; }
-            .radio-station-card-name { font-size: 0.72rem; }
         }
     </style>
 </head>
@@ -294,14 +245,18 @@
                 <option value="https://yandex.ru/search/?text=">Yandex</option>
                 <option value="https://duckduckgo.com/?q=">DuckDuckGo</option>
                 <option value="https://www.bing.com/search?q=">Bing</option>
-                <option value="https://otvet.mail.ru/search/new/">ответы Mail.ru</option>
+                <option value="https://go.mail.ru/search?q=">ответы Mail.ru</option>
             </select>
             <input type="text" class="search-input" id="searchInput" placeholder="что будем искать?" autocomplete="off">
             <button class="search-btn" id="searchBtn" title="Найти">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
             </button>
         </div>
-        <div class="inline-bookmarks"><div class="inline-bookmarks-grid" id="inlineBookmarksGrid"></div></div>
+        <div class="inline-bookmarks">
+            <div class="inline-bookmarks-inner">
+                <div class="inline-bookmarks-grid" id="inlineBookmarksGrid"></div>
+            </div>
+        </div>
         <div class="scratchpad">
             <div class="scratchpad-card">
                 <div class="scratchpad-header">
@@ -313,29 +268,6 @@
                     <span id="scratchpadCount">0 символов</span>
                     <button class="scratchpad-clear" id="scratchpadClear">Очистить</button>
                 </div>
-            </div>
-        </div>
-        <div class="radio-player">
-            <div class="radio-player-card">
-                <div class="radio-station-display">
-                    <div class="radio-station-icon" id="radioStationIcon"><span class="fallback-emoji">📻</span></div>
-                    <div class="radio-station-name" id="radioStationName">Выберите станцию</div>
-                    <div class="radio-live-indicator" id="radioLiveIndicator"><div class="radio-live-dot"></div><span>LIVE</span></div>
-                </div>
-                <div class="radio-controls">
-                    <button class="radio-btn" id="radioPrevBtn" title="Предыдущая">⏮</button>
-                    <button class="radio-btn radio-btn-play" id="radioPlayBtn" title="Воспроизвести/Пауза">▶</button>
-                    <button class="radio-btn" id="radioNextBtn" title="Следующая">⏭</button>
-                </div>
-                <div class="radio-volume-control">
-                    <span class="radio-volume-icon">🔊</span>
-                    <input type="range" class="radio-volume-slider" id="radioVolumeSlider" min="0" max="100" value="70">
-                </div>
-                <div class="radio-stations-header">
-                    <span class="radio-stations-title">Все станции</span>
-                    <span class="radio-stations-count" id="radioStationsCount"></span>
-                </div>
-                <div class="radio-stations-list" id="radioStationsList"></div>
             </div>
         </div>
         <div class="actions-row">
@@ -350,8 +282,6 @@
         </div>
     </div>
     <a href="https://github.com/zloba010" target="_blank" rel="noopener noreferrer" class="footer-credit">проект был написан kizamia</a>
-    
-    <audio id="radioAudio" preload="none"></audio>
     
     <div class="modal-overlay" id="modalOverlay">
         <div class="modal">
@@ -384,8 +314,6 @@
                     </div>
                     <a class="service-card" href="https://zloba010.github.io/kizamianotes/" target="_blank" rel="noopener noreferrer"><div class="service-card-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.2"/><path d="M8.5 3v18"/><path d="M12.5 8h4.5M12.5 12h4.5M12.5 16h3"/></svg></div><div class="service-card-info"><div class="service-card-name">Kizamia Заметки</div><div class="service-card-desc">Быстрые заметки прямо в браузере</div></div><div class="service-card-arrow">›</div></a>
                     <a class="service-card" href="https://zloba010.github.io/KizamiaUpscaleImage/" target="_blank" rel="noopener noreferrer"><div class="service-card-icon"><svg width="32" height="32" viewBox="0 0 48 48" fill="none"><path d="M42 5H37.4142C36.5233 5 36.0771 6.07714 36.7071 6.70711L41.2929 11.2929C41.9229 11.9229 43 11.4767 43 10.5858V6C43 5.44772 42.5523 5 42 5Z" fill="#000"/><path d="M8 43H12.5858C13.4767 43 13.9229 41.9229 13.2929 41.2929L8.70711 36.7071C8.07714 36.0771 7 36.5233 7 37.4142L7 42C7 42.5523 7.44772 43 8 43Z" fill="#000"/><path d="M14 4V32C14 33.1046 14.8954 34 16 34H44" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 13H35V27" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 13H6" stroke="#000" stroke-width="4" stroke-linecap="round"/><path d="M36 42V34" stroke="#000" stroke-width="4" stroke-linecap="round"/></svg></div><div class="service-card-info"><div class="service-card-name">Kizamia Upscale Image</div><div class="service-card-desc">Бесплатный сервис улучшения изображений</div></div><div class="service-card-arrow">›</div></a>
-                    
-                    <!-- NEW: две новые карточки сервисов -->
                     <a class="service-card" href="https://zloba010.github.io/P2PDrop/" target="_blank" rel="noopener noreferrer">
                         <div class="service-card-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l-4 4 4 4"/><path d="M3 14h12a4 4 0 0 0 0-8h-1"/><path d="M17 14l4-4-4-4"/><path d="M21 10H9a4 4 0 0 0 0 8h1"/></svg></div>
                         <div class="service-card-info">
@@ -402,18 +330,14 @@
                         </div>
                         <div class="service-card-arrow">›</div>
                     </a>
-                    <!-- END NEW -->
-
                     <a class="service-card" href="/Kizamia-Weather/" aria-label="Открыть Kizamia Погода">
-    <div class="service-card-icon" aria-hidden="true">🌤️</div>
-    <div class="service-card-info">
-        <div class="service-card-name">Kizamia Погода</div>
-        <div class="service-card-desc">Погода в вашем городе на 7 дней</div>
-    </div>
-    <div class="service-card-arrow">›</div>
-</a>
-
-                    
+                        <div class="service-card-icon" aria-hidden="true">🌤️</div>
+                        <div class="service-card-info">
+                            <div class="service-card-name">Kizamia Погода</div>
+                            <div class="service-card-desc">Погода в вашем городе на 7 дней</div>
+                        </div>
+                        <div class="service-card-arrow">›</div>
+                    </a>
                 </div>
             </div>
         </div>
@@ -436,9 +360,11 @@
         let savedTheme = localStorage.getItem('troubleTabTheme') || 'light';
         let currentThemeIndex = themes.indexOf(savedTheme);
         if (currentThemeIndex === -1) currentThemeIndex = 0;
+        
         const searchInput = document.getElementById('searchInput');
         const searchBtn = document.getElementById('searchBtn');
         const searchEngine = document.getElementById('searchEngine');
+        
         const openModalBtn = document.getElementById('openModalBtn');
         const closeModalBtn = document.getElementById('closeModalBtn');
         const modalOverlay = document.getElementById('modalOverlay');
@@ -454,12 +380,15 @@
         const bmCustomIconToggle = document.getElementById('bmCustomIconToggle');
         const customIconGroup = document.getElementById('customIconGroup');
         const bmIconUrl = document.getElementById('bmIconUrl');
+        
         let bookmarks = [];
         try { const sb = localStorage.getItem('troubleTabBookmarks'); if (sb) bookmarks = JSON.parse(sb); } catch(e) {}
         let editingIndex = -1;
+        
         const openServicesBtn = document.getElementById('openServicesBtn');
         const closeServicesBtn = document.getElementById('closeServicesBtn');
         const servicesOverlay = document.getElementById('servicesOverlay');
+        
         const canvas = document.getElementById('bubbleCanvas');
         const ctx = canvas.getContext('2d');
         let bubbles = [], animationId, isBubbleAnimating = false;
@@ -475,6 +404,7 @@
         const dustCtx = dustCanvas.getContext('2d');
         let dust = [], dustAnimId, isDustAnimating = false;
         const mouse = { x: -1000, y: -1000, active: false };
+        
         let toastTimeout;
         function showGreetingToast(text) {
             greetingText.textContent = text;
@@ -483,6 +413,7 @@
             if (toastTimeout) clearTimeout(toastTimeout);
             toastTimeout = setTimeout(() => { greetingToast.classList.remove('show'); }, 5000);
         }
+        
         function updateGreeting(forceShow = false) {
             const hour = new Date().getHours();
             let period, greeting;
@@ -496,6 +427,7 @@
                 showGreetingToast(greeting);
             }
         }
+        
         function updateClock() {
             if (isAnimating) return;
             const now = new Date();
@@ -505,6 +437,7 @@
             timeDisplay.textContent = s;
             dateDisplay.textContent = now.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
         }
+        
         clockWidget.addEventListener('click', (e) => {
             if (e.target.closest('.weather-city')) return;
             if (isAnimating) return;
@@ -513,6 +446,7 @@
             timeDisplay.textContent = 'тык';
             setTimeout(() => { isAnimating = false; is24Hour = !is24Hour; clockWidget.classList.remove('is-tyk'); updateClock(); }, 1000);
         });
+        
         weatherCity.addEventListener('click', (e) => {
             e.stopPropagation();
             const current = localStorage.getItem('troubleTabManualCity') || weatherCity.textContent;
@@ -531,9 +465,11 @@
                 }
             }
         });
+        
         function getCityFromTimezone() {
             try { const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; const parts = tz.split('/'); let city = parts[parts.length - 1] || 'Moscow'; return city.replace(/_/g, ' ').trim(); } catch(e) { return 'Moscow'; }
         }
+        
         function wmoToEmoji(code) {
             if (code === 0) return '☀️';
             if (code >= 1 && code <= 3) return '🌤️';
@@ -544,6 +480,7 @@
             if (code >= 95) return '⛈️';
             return '🌡️';
         }
+        
         async function fetchJSON(url, timeoutMs = 6000) {
             const controller = new AbortController();
             const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -555,6 +492,7 @@
                 try { return JSON.parse(text); } catch(e) { return null; }
             } catch(e) { clearTimeout(timer); return null; }
         }
+        
         function applyWeather(city, temp, code, extra = null) {
             weatherCity.textContent = city || '—';
             if (temp === '--' || temp === null || temp === undefined || isNaN(temp)) {
@@ -572,6 +510,7 @@
                 document.getElementById('wxSunset').textContent = extra.sunset || '—';
             }
         }
+        
         function loadWeatherCache() {
             try {
                 const c = JSON.parse(localStorage.getItem('troubleTabWeather') || 'null');
@@ -579,13 +518,16 @@
             } catch(e) {}
             return false;
         }
+        
         function saveWeatherCache(city, temp, code, extra) {
             try { localStorage.setItem('troubleTabWeather', JSON.stringify({ city, temp, code, extra, ts: Date.now() })); } catch(e) {}
         }
+        
         function formatTime(isoStr) {
             if (!isoStr) return '—';
             try { return new Date(isoStr).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }); } catch(e) { return '—'; }
         }
+        
         async function fetchWeatherByCoords(lat, lon, cityName) {
             const wUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code&daily=sunrise,sunset&timezone=auto`;
             const wData = await fetchJSON(wUrl);
@@ -605,6 +547,7 @@
             }
             return false;
         }
+        
         async function fetchWeatherByCityName(cityName) {
             const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cityName)}&count=1&language=ru&format=json`;
             const geoData = await fetchJSON(geoUrl);
@@ -614,6 +557,7 @@
             }
             return false;
         }
+        
         async function initWeather() {
             if (loadWeatherCache()) return;
             const manualCity = localStorage.getItem('troubleTabManualCity');
@@ -642,20 +586,24 @@
             applyWeather('Не определено', '--', null);
         }
 
-        const modes = ['normal', 'productivity', 'radio', 'only-search'];
-        const modeLabels = { 'normal': '✨ Обычный режим', 'productivity': '📊 Режим продуктивности', 'radio': '📻 Режим радио', 'only-search': '🔍 Только поиск' };
-        let currentMode = localStorage.getItem('troubleTabMode') || 'normal';
+        const modes = ['normal', 'productivity', 'only-search'];
+        const modeLabels = { 'normal': '✨ Обычный режим', 'productivity': '📊 Режим продуктивности', 'only-search': '🔍 Только поиск' };
+        
+        let currentMode = localStorage.getItem('troubleTabMode');
+        if (!modes.includes(currentMode)) currentMode = 'normal';
+
         const PRESS_DURATION = 700;
         let pressTimer = null, isLongPress = false;
+        
         function applyMode(mode) {
-            document.body.classList.remove('productivity-mode', 'radio-mode', 'only-search-mode');
+            document.body.classList.remove('productivity-mode', 'only-search-mode');
             themeToggleBtn.classList.remove('mode-active');
             if (mode !== 'normal') { document.body.classList.add(`${mode}-mode`); themeToggleBtn.classList.add('mode-active'); }
             currentMode = mode;
             localStorage.setItem('troubleTabMode', mode);
             if (mode === 'productivity') renderInlineBookmarks();
-            if (mode !== 'radio') stopRadio();
         }
+        
         function cycleMode() {
             const nextIndex = (modes.indexOf(currentMode) + 1) % modes.length;
             applyMode(modes[nextIndex]);
@@ -663,7 +611,6 @@
             if (navigator.vibrate) navigator.vibrate(30);
         }
 
-        // NEW: Pointer Events вместо мышь+тач — короткий тап работает и на мобильных
         let pointerActive = false;
         function startPress() {
             isLongPress = false;
@@ -677,6 +624,7 @@
         }
         function endPress() { clearTimeout(pressTimer); themeToggleBtn.classList.remove('pressing'); }
         function cancelPress() { clearTimeout(pressTimer); themeToggleBtn.classList.remove('pressing'); }
+        
         themeToggleBtn.addEventListener('pointerdown', (e) => {
             if (e.pointerType === 'mouse' && e.button !== 0) return;
             pointerActive = true;
@@ -702,212 +650,7 @@
             currentThemeIndex = (currentThemeIndex + 1) % themes.length;
             applyTheme();
         });
-        // END NEW
 
-        // ===== ВАШИ РАДИОСТАНЦИИ (ТОЛЬКО ПРЯМЫЕ РАБОЧИЕ HTTPS ПОТОКИ) =====
-        const radioStations = [
-            { name: 'Радио Звезда', domain: 'radiozvezda.ru', emoji: '⭐', streams: ['https://icecast-zvezda.mediacdn.ru/radio/zvezda/zvezda_128'] },
-            { name: 'Русское Радио', domain: 'rusradio.ru', emoji: '🎵', streams: ['https://rusradio.hostingradio.ru/rusradio128.mp3'] },
-            { name: 'Ретро FM', domain: 'retrofm.ru', emoji: '📻', streams: ['https://hls-01-retro.emgsound.ru/12/128/playlist.m3u8', 'https://retro.hostingradio.ru/retro128.mp3'] },
-            { name: 'Дорожное Радио', domain: 'dorognoe.ru', emoji: '🚗', streams: ['https://dorognoe.hostingradio.ru:8000/dorognoe'] },
-            { name: 'Европа Плюс', domain: 'europaplus.ru', emoji: '🎶', streams: ['https://ep128.hostingradio.ru:8030/ep128'] },
-            { name: 'Радио Маяк', domain: 'radiomayak.ru', emoji: '🗼', streams: ['https://icecast-vgtrk.cdnvideo.ru/mayakfm_aac_64kbps'] },
-            { name: 'Радио Ваня', domain: 'radiovanya.ru', emoji: '🎧', streams: ['https://ic1.radiosignal.one/vanya-mp3'] }
-        ];
-
-        const radioAudio = document.getElementById('radioAudio');
-        const radioStationIcon = document.getElementById('radioStationIcon');
-        const radioStationName = document.getElementById('radioStationName');
-        const radioLiveIndicator = document.getElementById('radioLiveIndicator');
-        const radioPlayBtn = document.getElementById('radioPlayBtn');
-        const radioPrevBtn = document.getElementById('radioPrevBtn');
-        const radioNextBtn = document.getElementById('radioNextBtn');
-        const radioVolumeSlider = document.getElementById('radioVolumeSlider');
-        const radioStationsList = document.getElementById('radioStationsList');
-        const radioStationsCount = document.getElementById('radioStationsCount');
-
-        let currentStationIndex = 0;
-        let currentStreamIndex = 0;
-        let isPlaying = false;
-
-        function getStationIconUrl(station) {
-            return `https://www.google.com/s2/favicons?domain=${station.domain}&sz=128`;
-        }
-
-        function renderStationsList() {
-            radioStationsList.innerHTML = '';
-            radioStationsCount.textContent = `${radioStations.length} станций`;
-            radioStations.forEach((station, index) => {
-                const card = document.createElement('div');
-                card.className = 'radio-station-card';
-                if (index === currentStationIndex) card.classList.add('active');
-                if (index === currentStationIndex && isPlaying) card.classList.add('playing');
-                const iconWrap = document.createElement('div');
-                iconWrap.className = 'radio-station-card-icon';
-                const img = document.createElement('img');
-                img.src = getStationIconUrl(station);
-                img.alt = station.name;
-                img.loading = 'lazy';
-                img.onerror = () => {
-                    img.remove();
-                    const emoji = document.createElement('span');
-                    emoji.className = 'fallback-emoji';
-                    emoji.textContent = station.emoji;
-                    iconWrap.appendChild(emoji);
-                };
-                iconWrap.appendChild(img);
-                const name = document.createElement('div');
-                name.className = 'radio-station-card-name';
-                name.textContent = station.name;
-                const playingIndicator = document.createElement('div');
-                playingIndicator.className = 'radio-station-card-playing';
-                playingIndicator.innerHTML = '<span></span><span></span><span></span>';
-                card.appendChild(iconWrap);
-                card.appendChild(name);
-                card.appendChild(playingIndicator);
-                card.addEventListener('click', () => {
-                    loadStation(index);
-                    playRadio();
-                });
-                radioStationsList.appendChild(card);
-            });
-        }
-
-        function updateActiveStationCard() {
-            const cards = radioStationsList.querySelectorAll('.radio-station-card');
-            cards.forEach((card, index) => {
-                card.classList.toggle('active', index === currentStationIndex);
-                card.classList.toggle('playing', index === currentStationIndex && isPlaying);
-            });
-        }
-
-        function updateMainDisplay() {
-            const station = radioStations[currentStationIndex];
-            radioStationName.textContent = station.name;
-            radioStationIcon.innerHTML = '';
-            const img = document.createElement('img');
-            img.src = getStationIconUrl(station);
-            img.alt = station.name;
-            img.onerror = () => {
-                img.remove();
-                const emoji = document.createElement('span');
-                emoji.className = 'fallback-emoji';
-                emoji.textContent = station.emoji;
-                radioStationIcon.appendChild(emoji);
-            };
-            radioStationIcon.appendChild(img);
-        }
-
-        function loadStation(index) {
-            currentStationIndex = index;
-            currentStreamIndex = 0;
-            updateMainDisplay();
-            updateActiveStationCard();
-            const activeCard = radioStationsList.querySelector('.radio-station-card.active');
-            if (activeCard) activeCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-
-        function playRadio() {
-            const station = radioStations[currentStationIndex];
-            const streamUrl = station.streams[currentStreamIndex];
-            
-            console.log(`Пытаюсь воспроизвести: ${streamUrl}`);
-            radioAudio.src = streamUrl;
-            radioAudio.volume = radioVolumeSlider.value / 100;
-            
-            const playPromise = radioAudio.play();
-            if (playPromise !== undefined) {
-                playPromise.then(() => {
-                    isPlaying = true;
-                    radioPlayBtn.textContent = '⏸';
-                    radioLiveIndicator.classList.add('playing');
-                    updateActiveStationCard();
-                    console.log(`✓ Воспроизведение началось`);
-                }).catch(err => {
-                    console.log(`✗ Ошибка воспроизведения:`, err);
-                    if (currentStreamIndex < station.streams.length - 1) {
-                        currentStreamIndex++;
-                        console.log(`Пробую резервный поток...`);
-                        setTimeout(() => playRadio(), 300);
-                    } else {
-                        showGreetingToast(`❌ ${station.name}: нет рабочих потоков`);
-                        isPlaying = false;
-                        radioPlayBtn.textContent = '▶';
-                        radioLiveIndicator.classList.remove('playing');
-                        updateActiveStationCard();
-                    }
-                });
-            }
-        }
-
-        function pauseRadio() {
-            radioAudio.pause();
-            isPlaying = false;
-            radioPlayBtn.textContent = '▶';
-            radioLiveIndicator.classList.remove('playing');
-            updateActiveStationCard();
-        }
-
-        function stopRadio() {
-            radioAudio.pause();
-            radioAudio.removeAttribute('src');
-            radioAudio.load();
-            isPlaying = false;
-            radioPlayBtn.textContent = '▶';
-            radioLiveIndicator.classList.remove('playing');
-            updateActiveStationCard();
-        }
-
-        function nextStation() {
-            const wasPlaying = isPlaying;
-            currentStationIndex = (currentStationIndex + 1) % radioStations.length;
-            loadStation(currentStationIndex);
-            if (wasPlaying) playRadio();
-        }
-
-        function prevStation() {
-            const wasPlaying = isPlaying;
-            currentStationIndex = (currentStationIndex - 1 + radioStations.length) % radioStations.length;
-            loadStation(currentStationIndex);
-            if (wasPlaying) playRadio();
-        }
-
-        radioPlayBtn.addEventListener('click', () => {
-            if (isPlaying) pauseRadio();
-            else playRadio();
-        });
-        radioPrevBtn.addEventListener('click', prevStation);
-        radioNextBtn.addEventListener('click', nextStation);
-        radioVolumeSlider.addEventListener('input', () => {
-            radioAudio.volume = radioVolumeSlider.value / 100;
-        });
-
-        radioAudio.addEventListener('error', () => {
-            if (isPlaying) {
-                const station = radioStations[currentStationIndex];
-                if (currentStreamIndex < station.streams.length - 1) {
-                    currentStreamIndex++;
-                    console.log(`Поток прерван, пробую резерв...`);
-                    playRadio();
-                } else {
-                    showGreetingToast(`❌ Поток прерван, нет резерва`);
-                    pauseRadio();
-                }
-            }
-        });
-
-        const savedStation = parseInt(localStorage.getItem('troubleTabRadioStation') || '0', 10);
-        const savedVolume = parseInt(localStorage.getItem('troubleTabRadioVolume') || '70', 10);
-        if (savedStation >= 0 && savedStation < radioStations.length) currentStationIndex = savedStation;
-        radioVolumeSlider.value = savedVolume;
-
-        renderStationsList();
-        loadStation(currentStationIndex);
-
-        radioAudio.addEventListener('play', () => { localStorage.setItem('troubleTabRadioStation', currentStationIndex); });
-        radioVolumeSlider.addEventListener('change', () => { localStorage.setItem('troubleTabRadioVolume', radioVolumeSlider.value); });
-
-        // ===== ОСТАЛЬНОЙ КОД (закладки, заметки, темы, анимации) =====
         const inlineBookmarksGrid = document.getElementById('inlineBookmarksGrid');
         function renderInlineBookmarks() {
             inlineBookmarksGrid.innerHTML = '';
@@ -932,6 +675,7 @@
                 inlineBookmarksGrid.appendChild(a);
             });
         }
+
         const scratchpadText = document.getElementById('scratchpadText');
         const scratchpadStatus = document.getElementById('scratchpadStatus');
         const scratchpadCount = document.getElementById('scratchpadCount');
@@ -939,6 +683,7 @@
         scratchpadText.value = localStorage.getItem('troubleTabScratchpad') || '';
         updateScratchpadCount();
         let saveTimeout;
+        
         scratchpadText.addEventListener('input', () => {
             scratchpadStatus.textContent = 'Сохранение...';
             scratchpadStatus.classList.add('saving');
@@ -950,11 +695,13 @@
             }, 500);
             updateScratchpadCount();
         });
+        
         function updateScratchpadCount() {
             const len = scratchpadText.value.length;
             const word = len === 1 ? 'символ' : (len >= 2 && len <= 4) ? 'символа' : 'символов';
             scratchpadCount.textContent = `${len} ${word}`;
         }
+        
         scratchpadClear.addEventListener('click', () => {
             if (scratchpadText.value.trim() === '' || confirm('Очистить заметку?')) {
                 scratchpadText.value = '';
@@ -964,6 +711,7 @@
                 setTimeout(() => { scratchpadStatus.textContent = 'Сохранено ✓'; }, 1500);
             }
         });
+
         function applyTheme() {
             const theme = themes[currentThemeIndex];
             document.body.setAttribute('data-theme', theme);
@@ -980,6 +728,7 @@
             if (theme === 'light') startBubbles();
             if (theme === 'dark') startDust();
         }
+
         function performSearch() {
             const q = searchInput.value.trim();
             if (!q) return;
@@ -991,9 +740,11 @@
                 window.location.href = url;
             } else { window.location.href = searchEngine.value + encodeURIComponent(q); }
         }
+        
         searchBtn.addEventListener('click', performSearch);
         searchInput.addEventListener('keydown', e => { if (e.key === 'Enter') performSearch(); });
         searchEngine.addEventListener('change', () => localStorage.setItem('troubleTabEngine', searchEngine.value));
+
         function closeModal() { modalOverlay.classList.remove('active'); setTimeout(() => searchInput.focus(), 300); }
         function showListView() { bookmarksList.style.display = 'block'; bookmarkForm.classList.remove('active'); modalTitle.textContent = 'Экспресс-панель'; renderBookmarks(); }
         function showFormView(index = -1) {
@@ -1016,6 +767,7 @@
                 deleteBtn.style.display = 'block';
             }
         }
+        
         function renderBookmarks() {
             bookmarksGrid.innerHTML = '';
             bookmarks.forEach((bm, i) => {
@@ -1036,11 +788,13 @@
                 bookmarksGrid.appendChild(a);
             });
         }
+        
         openModalBtn.addEventListener('click', () => { modalOverlay.classList.add('active'); showListView(); });
         closeModalBtn.addEventListener('click', closeModal);
         modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) closeModal(); });
         addNewBtn.addEventListener('click', () => showFormView(-1));
         bmCustomIconToggle.addEventListener('change', e => { customIconGroup.style.display = e.target.checked ? 'flex' : 'none'; });
+        
         saveBtn.addEventListener('click', () => {
             const n = bmName.value.trim(); let u = bmUrl.value.trim();
             if (!n || !u) return alert('Заполните название и URL');
@@ -1053,6 +807,7 @@
             showListView();
             renderInlineBookmarks();
         });
+        
         deleteBtn.addEventListener('click', () => {
             if (confirm('Удалить эту вкладку?')) {
                 bookmarks.splice(editingIndex, 1);
@@ -1061,11 +816,13 @@
                 renderInlineBookmarks();
             }
         });
+
         function openServices() { servicesOverlay.classList.add('active'); renderServices(); }
         function closeServices() { servicesOverlay.classList.remove('active'); setTimeout(() => searchInput.focus(), 300); }
         openServicesBtn.addEventListener('click', openServices);
         closeServicesBtn.addEventListener('click', closeServices);
         servicesOverlay.addEventListener('click', e => { if (e.target === servicesOverlay) closeServices(); });
+
         let zenTimer;
         const ZEN_TIMEOUT = 300000;
         function resetZenTimer() {
@@ -1077,10 +834,13 @@
                 if (document.activeElement !== searchInput || searchInput.value.trim() === '') document.body.classList.add('zen-mode');
             }, ZEN_TIMEOUT);
         }
+        
         ['mousemove', 'mousedown', 'keydown', 'touchstart', 'scroll', 'wheel'].forEach(evt => { window.addEventListener(evt, resetZenTimer, { passive: true }); });
         searchInput.addEventListener('input', resetZenTimer);
         searchInput.addEventListener('focus', resetZenTimer);
+
         function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; adjustBubbleCount(); }
+        
         class Bubble {
             constructor() { this.reset(); this.x = Math.random()*canvas.width; this.y = Math.random()*canvas.height; }
             reset() {
@@ -1107,6 +867,7 @@
                 ctx.lineWidth = 1; ctx.stroke();
             }
         }
+        
         function adjustBubbleCount() {
             if (!isBubbleAnimating) return;
             const area = canvas.width * canvas.height;
@@ -1114,6 +875,7 @@
             while (bubbles.length < c) bubbles.push(new Bubble());
             while (bubbles.length > c) bubbles.pop();
         }
+        
         function handleCollisions() {
             for (let i = 0; i < bubbles.length; i++) {
                 for (let j = i+1; j < bubbles.length; j++) {
@@ -1135,22 +897,26 @@
                 }
             }
         }
+        
         function animateBubbles() {
             ctx.clearRect(0,0,canvas.width,canvas.height);
             handleCollisions();
             bubbles.forEach(b => { b.update(); b.draw(); });
             animationId = requestAnimationFrame(animateBubbles);
         }
+        
         function startBubbles() {
             if (isBubbleAnimating) return;
             isBubbleAnimating = true;
             resizeCanvas(); bubbles = []; adjustBubbleCount(); animateBubbles();
         }
+        
         function stopBubbles() {
             isBubbleAnimating = false;
             cancelAnimationFrame(animationId);
             ctx.clearRect(0,0,canvas.width,canvas.height);
         }
+        
         canvas.addEventListener('click', e => {
             if (!isBubbleAnimating) return;
             const r = canvas.getBoundingClientRect();
@@ -1161,7 +927,9 @@
                 if (Math.hypot(x-b.x, y-b.y) < b.radius) { b.popping = true; break; }
             }
         });
+
         function resizeDustCanvas() { dustCanvas.width = window.innerWidth; dustCanvas.height = window.innerHeight; adjustDustCount(); }
+        
         function adjustDustCount() {
             if (!isDustAnimating) return;
             const area = dustCanvas.width * dustCanvas.height;
@@ -1169,6 +937,7 @@
             while (dust.length < target) dust.push(new Dust());
             while (dust.length > target) dust.pop();
         }
+        
         class Dust {
             constructor() { this.reset(); this.x = Math.random() * dustCanvas.width; this.y = Math.random() * dustCanvas.height; }
             reset() {
@@ -1233,7 +1002,9 @@
                 dustCtx.fill();
             }
         }
+        
         function animateDust() { dustCtx.clearRect(0, 0, dustCanvas.width, dustCanvas.height); dust.forEach(p => { p.update(); p.draw(); }); dustAnimId = requestAnimationFrame(animateDust); }
+        
         function startDust() {
             if (isDustAnimating) return;
             isDustAnimating = true;
@@ -1245,11 +1016,15 @@
             }
             animateDust();
         }
+        
         function stopDust() { isDustAnimating = false; cancelAnimationFrame(dustAnimId); dustCtx.clearRect(0, 0, dustCanvas.width, dustCanvas.height); }
+        
         document.addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true; });
         document.documentElement.addEventListener('mouseleave', () => { mouse.active = false; });
         window.addEventListener('blur', () => { mouse.active = false; });
+
         function resizeLightCanvases() { const w = window.innerWidth, h = window.innerHeight; [lightCanvas, beamCanvas, shadowCanvas].forEach(c => { c.width = w; c.height = h; }); }
+        
         function getObstacles() {
             const arr = [];
             const add = el => {
@@ -1264,6 +1039,7 @@
             const cw = document.getElementById('clockWidget'); if (cw) add(cw);
             return arr;
         }
+        
         function updateFlashlightPosition() {
             const sw = document.querySelector('.search-wrapper');
             const sr = sw.getBoundingClientRect();
@@ -1276,6 +1052,7 @@
             const lAng = lRot * Math.PI / 180;
             return { x: lPivot.x - lensLen * Math.sin(lAng), y: lPivot.y + lensLen * Math.cos(lAng) };
         }
+        
         function drawBeam(beam, obstacles, intensity) {
             const w = beamCanvas.width, h = beamCanvas.height;
             beamCtx.clearRect(0, 0, w, h);
@@ -1335,6 +1112,7 @@
             lightCtx.drawImage(beamCanvas, 0, 0);
             lightCtx.restore();
         }
+        
         function refreshLighting() {
             if (!lightCanvas.width) resizeLightCanvases();
             lightCtx.clearRect(0, 0, lightCanvas.width, lightCanvas.height);
@@ -1352,6 +1130,7 @@
             const obstacles = getObstacles();
             drawBeam(beam, obstacles, 1.0);
         }
+
         const KIZAMI_LIB_KEY = 'kizami.library.v1';
         const READER_URL = '/KFWR---Kizami-Free-Web-Reader/';
         function getContinueReadingBook(){
@@ -1365,6 +1144,7 @@
                 return candidates.sort((a, b) => (b.lastOpened || 0) - (a.lastOpened || 0))[0];
             } catch(e){ return null; }
         }
+        
         function renderServices(){
             const tile = document.getElementById('serviceTile');
             const continueEl = document.getElementById('continueReading');
@@ -1383,6 +1163,7 @@
             document.getElementById('crProgress').style.width = pct + '%';
             continueEl.onclick = () => { window.location.href = READER_URL + '?book=' + encodeURIComponent(book.id); };
         }
+        
         (function watchKizamiChannel(){
             if (!window.BroadcastChannel) return;
             try {
@@ -1393,11 +1174,14 @@
                 };
             } catch(e){}
         })();
+        
         window.addEventListener('focus', () => { renderServices(); });
         document.addEventListener('visibilitychange', () => { if (!document.hidden) renderServices(); });
         window.addEventListener('storage', (e) => { if (e.key === KIZAMI_LIB_KEY) renderServices(); });
+        
         fLeft.addEventListener('click', () => { leftLightOn = !leftLightOn; fLeft.classList.toggle('active', leftLightOn); refreshLighting(); });
         window.addEventListener('resize', () => { resizeCanvas(); resizeDustCanvas(); resizeLightCanvases(); refreshLighting(); });
+        
         window.addEventListener('load', () => {
             searchInput.focus();
             const se = localStorage.getItem('troubleTabEngine');
@@ -1415,6 +1199,7 @@
             setInterval(initWeather, 30 * 60 * 1000);
             resetZenTimer();
         });
+        
         setTimeout(() => { updateFlashlightPosition(); refreshLighting(); }, 200);
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && servicesOverlay.classList.contains('active')) closeServices();
