@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="yandex-verification" content="d141a4f33921e812" />
-    <script src="https://zloba010.github.io/KizamiaEconomy/economy.js"></script>
-<script src="https://zloba010.github.io/KizamiaEconomy/economy-ui.js"></script>
-<link rel="stylesheet" href="https://zloba010.github.io/KizamiaEconomy/economy-ui.css">
     <title>kizamia TroubleTab</title>
+    <!-- === KIZAMIA ECONOMY: стили виджета и тостов (в head — до отрисовки) === -->
+    <link rel="stylesheet" href="https://zloba010.github.io/KizamiaEconomy/economy-ui.css">
+    <!-- === /KIZAMIA ECONOMY === -->
     <style>
         :root { --bg-color: #f4ebd9; --text-color: #3e2723; --primary-color: #3e2723; --accent-color: #ff1744; --panel-bg: rgba(244, 235, 217, 0.95); --input-bg: rgba(255, 255, 255, 0.5); --border-color: #3e2723; --glass-blur: none; --glass-border: 2px solid transparent; --shadow-color: rgba(0,0,0,0.1); }
         [data-theme="dark"] { --bg-color: #2c1e16; --text-color: #e6d5c3; --primary-color: #e6d5c3; --accent-color: #ffeb3b; --panel-bg: rgba(44, 30, 22, 0.95); --input-bg: rgba(0, 0, 0, 0.3); --border-color: #e6d5c3; --glass-blur: none; --glass-border: 2px solid transparent; --shadow-color: rgba(0,0,0,0.4); }
@@ -346,6 +346,11 @@
         </div>
     </div>
 
+    <!-- === KIZAMIA ECONOMY: ядро + UI (в конце body, до основного скрипта) === -->
+    <script src="https://zloba010.github.io/KizamiaEconomy/economy.js"></script>
+    <script src="https://zloba010.github.io/KizamiaEconomy/economy-ui.js"></script>
+    <!-- === /KIZAMIA ECONOMY === -->
+
     <script>
         const clockWidget = document.getElementById('clockWidget');
         const timeDisplay = document.getElementById('timeDisplay');
@@ -417,17 +422,49 @@
             toastTimeout = setTimeout(() => { greetingToast.classList.remove('show'); }, 5000);
         }
         
+        /* === KIZAMIA ECONOMY: приветствие с именем пользователя === */
+        // Если куплено имя — добавляем его в приветствие: "Доброе утро, Иван ☀️"
+        function getGreetingBase(period) {
+            switch (period) {
+                case 'morning': return 'Доброе утро';
+                case 'day':     return 'Добрый день';
+                case 'evening': return 'Добрый вечер';
+                default:        return 'Доброй ночи';
+            }
+        }
+        function getGreetingEmoji(period) {
+            switch (period) {
+                case 'morning': return '☀️';
+                case 'day':     return '🌤️';
+                case 'evening': return '🌆';
+                default:        return '🌙';
+            }
+        }
+        function buildGreeting(period) {
+            var base = getGreetingBase(period);
+            var emoji = getGreetingEmoji(period);
+            var name = null;
+            try {
+                if (window.KizamiaEconomy) name = KizamiaEconomy.getUserName();
+            } catch (e) {}
+            if (name) return base + ', ' + name + ' ' + emoji;
+            return base + ' ' + emoji;
+        }
+        /* === /KIZAMIA ECONOMY === */
+        
         function updateGreeting(forceShow = false) {
             const hour = new Date().getHours();
-            let period, greeting;
-            if (hour >= 5 && hour < 12) { period = "morning"; greeting = "Доброе утро ☀️"; }
-            else if (hour >= 12 && hour < 18) { period = "day"; greeting = "Добрый день 🌤️"; }
-            else if (hour >= 18 && hour < 23) { period = "evening"; greeting = "Добрый вечер 🌆"; }
-            else { period = "night"; greeting = "Доброй ночи 🌙"; }
+            let period;
+            if (hour >= 5 && hour < 12) period = "morning";
+            else if (hour >= 12 && hour < 18) period = "day";
+            else if (hour >= 18 && hour < 23) period = "evening";
+            else period = "night";
             const lastPeriod = sessionStorage.getItem('greetingPeriod');
             if (forceShow || lastPeriod !== period) {
                 sessionStorage.setItem('greetingPeriod', period);
-                showGreetingToast(greeting);
+                /* === KIZAMIA ECONOMY: приветствие с именем === */
+                showGreetingToast(buildGreeting(period));
+                /* === /KIZAMIA ECONOMY === */
             }
         }
         
@@ -732,9 +769,32 @@
             if (theme === 'dark') startDust();
         }
 
+        /* === KIZAMIA ECONOMY: начисление за поисковый запрос === */
+        // +5 монет (×2 с бустером) за уникальный запрос. Антифарм: один и тот же
+        // запрос не награждается повторно в течение 30 секунд. Пустой — не награждается.
+        function tryRewardSearch(query) {
+            try {
+                var E = window.KizamiaEconomy;
+                if (!E || !query) return;
+                var q = String(query).trim().toLowerCase();
+                if (!q) return;
+                var COOLDOWN_MS = 30 * 1000;
+                var key = 'trouble-tab:search:' + q;
+                // ключ включает текст запроса, поэтому разные запросы не мешают друг другу
+                if (!E.canEarn(key, COOLDOWN_MS)) return;
+                E.addCoins(5, 'trouble-tab:search');
+            } catch (e) {
+                console.warn('[KizamiaEconomy] search reward failed:', e);
+            }
+        }
+        /* === /KIZAMIA ECONOMY === */
+
         function performSearch() {
             const q = searchInput.value.trim();
             if (!q) return;
+            /* === KIZAMIA ECONOMY: начисление за поиск === */
+            tryRewardSearch(q);
+            /* === /KIZAMIA ECONOMY === */
             const urlPattern = /^(https?:\/\/)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(\/\S*)?$/i;
             const isLocalhost = /^(https?:\/\/)?localhost(:\d+)?(\/\S*)?$/i.test(q);
             if (urlPattern.test(q) || isLocalhost) {
