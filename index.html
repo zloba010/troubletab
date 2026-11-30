@@ -5,13 +5,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="yandex-verification" content="d141a4f33921e812" />
     <title>kizamia TroubleTab</title>
-    <!-- === KIZAMIA ECONOMY: стили виджета и тостов (в head — до отрисовки) === -->
     <link rel="stylesheet" href="https://zloba010.github.io/KizamiaEconomy/economy-ui.css">
-    <!-- === /KIZAMIA ECONOMY === -->
     <style>
         :root { --bg-color: #f4ebd9; --text-color: #3e2723; --primary-color: #3e2723; --accent-color: #ff1744; --panel-bg: rgba(244, 235, 217, 0.95); --input-bg: rgba(255, 255, 255, 0.5); --border-color: #3e2723; --glass-blur: none; --glass-border: 2px solid transparent; --shadow-color: rgba(0,0,0,0.1); }
         [data-theme="dark"] { --bg-color: #2c1e16; --text-color: #e6d5c3; --primary-color: #e6d5c3; --accent-color: #ffeb3b; --panel-bg: rgba(44, 30, 22, 0.95); --input-bg: rgba(0, 0, 0, 0.3); --border-color: #e6d5c3; --glass-blur: none; --glass-border: 2px solid transparent; --shadow-color: rgba(0,0,0,0.4); }
         [data-theme="glass"] { --bg-color: #e2e8f0; --text-color: #2d3748; --primary-color: #2d3748; --accent-color: #4299e1; --panel-bg: rgba(255, 255, 255, 0.15); --input-bg: transparent; --border-color: rgba(255, 255, 255, 0.9); --glass-blur: blur(25px); --glass-border: 1.5px solid rgba(255, 255, 255, 0.8); --shadow-color: rgba(0, 0, 0, 0.08); }
+        
+        /* === ЧЕТВЕРТАЯ ТЕМА: GOLD === */
+        [data-theme="gold"] { 
+            --bg-color: #fffbea; 
+            --text-color: #4a2a00; 
+            --primary-color: #4a2a00; 
+            --accent-color: #d4af37; 
+            --panel-bg: rgba(255, 248, 220, 0.95); 
+            --input-bg: rgba(255, 255, 255, 0.6); 
+            --border-color: #d4af37; 
+            --glass-blur: none; 
+            --glass-border: 2px solid transparent; 
+            --shadow-color: rgba(212, 175, 55, 0.25); 
+        }
+        [data-theme="gold"] .logo span {
+            color: #d4af37;
+            text-shadow: 0 2px 10px rgba(212, 175, 55, 0.5);
+        }
+        [data-theme="gold"] .search-wrapper {
+            border: 2px solid #d4af37;
+            box-shadow: 0 8px 32px rgba(212, 175, 55, 0.2);
+        }
+        [data-theme="gold"] .search-btn {
+            border-color: #d4af37;
+            color: #d4af37;
+        }
+        [data-theme="gold"] .search-btn:hover {
+            background: #d4af37;
+            color: #fff;
+        }
+
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; transition: background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s, opacity 0.5s ease, transform 0.5s ease; }
         body { background-color: var(--bg-color); color: var(--text-color); min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; position: relative; }
         body.productivity-mode { overflow-x: hidden; overflow-y: auto; justify-content: flex-start; padding-top: 90px; padding-bottom: 60px; }
@@ -19,12 +48,15 @@
         body[data-theme="glass"] { background: radial-gradient(circle at 20% 30%, #ffffff 0%, transparent 40%), radial-gradient(circle at 80% 70%, #b8d4e3 0%, transparent 50%), radial-gradient(circle at 50% 50%, #f0f4f8 0%, transparent 60%), linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%); background-size: 150% 150%; animation: glassBG 20s ease-in-out infinite alternate; }
         body.productivity-mode[data-theme="glass"] { background-attachment: fixed; }
         @keyframes glassBG { 0% { background-position: 0% 0%; } 100% { background-position: 100% 100%; } }
+        
+        /* Фоновые анимации */
         #lightCanvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; display: none; }
         body[data-theme="dark"] #lightCanvas { display: block; }
         #bubbleCanvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: auto; display: none; }
         body[data-theme="light"] #bubbleCanvas { display: block; }
         #dustCanvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 6; pointer-events: none; display: none; }
         body[data-theme="dark"] #dustCanvas { display: block; }
+        
         .flashlight { position: fixed; width: 32px; height: 72px; z-index: 90; cursor: pointer; display: none; transform-origin: 50% 0%; transition: filter 0.3s, opacity 0.5s ease, transform 0.5s ease; }
         #flashlightLeft { top: -12px; left: -25px; }
         .flash-body { transition: fill 0.3s; }
@@ -32,11 +64,13 @@
         .flashlight.active .flash-lens { fill: #fff9c4; filter: drop-shadow(0 0 6px #ffeb3b) drop-shadow(0 0 14px rgba(255,235,59,0.6)); }
         .flashlight.active { filter: drop-shadow(0 0 12px rgba(255, 235, 59, 0.55)); }
         body[data-theme="dark"] .flashlight { display: block; }
+        
         .dynamic-island { position: absolute; top: 20px; left: 50%; transform: translateX(-50%); background-color: var(--panel-bg); color: var(--text-color); border-radius: 40px; padding: 12px 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border: var(--glass-border); box-shadow: 0 8px 32px var(--shadow-color); transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); z-index: 100; min-width: 140px; }
         body.productivity-mode .dynamic-island { position: fixed; }
         body[data-theme="dark"] .dynamic-island { border: 2px solid rgba(230, 213, 195, 0.3); box-shadow: 0 4px 15px var(--shadow-color); }
         body[data-theme="glass"] .time-display { font-size: 1.6rem; font-weight: 700; letter-spacing: 2px; color: #1a202c; }
         .dynamic-island:hover { padding-bottom: 20px; padding-top: 16px; border-radius: 25px; }
+        
         .weather-display { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 0.8rem; font-weight: 600; opacity: 0; max-height: 0; overflow: hidden; transition: all 0.3s ease; margin-bottom: 0; white-space: nowrap; }
         .dynamic-island:hover .weather-display { opacity: 1; max-height: 30px; margin-bottom: 6px; }
         .weather-city { opacity: 0.8; max-width: 90px; overflow: hidden; text-overflow: ellipsis; cursor: pointer; border-bottom: 1px dashed transparent; transition: border-color 0.2s, opacity 0.2s; }
@@ -52,6 +86,7 @@
         .date-display { font-size: 0.85rem; opacity: 0; max-height: 0; overflow: hidden; transition: all 0.3s ease; margin-top: 0; }
         .dynamic-island:hover .date-display { opacity: 0.8; max-height: 20px; margin-top: 4px; }
         .dynamic-island.is-tyk .date-display, .dynamic-island.is-tyk .weather-display, .dynamic-island.is-tyk .weather-extended { opacity: 0 !important; max-height: 0 !important; margin: 0 !important; }
+        
         .theme-toggle { position: absolute; top: 20px; right: 20px; background: var(--panel-bg); color: var(--text-color); border: var(--glass-border); border-radius: 50%; width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; cursor: pointer; backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); box-shadow: 0 4px 15px var(--shadow-color); font-size: 1.2rem; z-index: 100; user-select: none; -webkit-user-select: none; touch-action: manipulation; -webkit-touch-callout: none; }
         body.productivity-mode .theme-toggle, body.only-search-mode .theme-toggle { position: fixed; }
         .theme-toggle:hover { box-shadow: 0 0 20px var(--accent-color); border-color: var(--accent-color); }
@@ -60,12 +95,15 @@
         .theme-toggle.pressing .press-ring circle { opacity: 1; animation: pressFill 700ms linear forwards; }
         @keyframes pressFill { from { stroke-dashoffset: 144.5; } to { stroke-dashoffset: 0; } }
         .theme-toggle.mode-active { background: var(--accent-color); color: #fff; border-color: var(--accent-color); box-shadow: 0 0 20px var(--accent-color); }
+        
         .toast-notification { position: fixed; bottom: 30px; right: 30px; background-color: var(--panel-bg); color: var(--text-color); padding: 14px 24px; border-radius: 16px; border: var(--glass-border); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); box-shadow: 0 10px 30px var(--shadow-color); font-size: 1rem; font-weight: 600; letter-spacing: 0.5px; display: flex; align-items: center; gap: 10px; z-index: 2000; opacity: 0; transform: translateX(50px) scale(0.95); pointer-events: none; transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1); }
         .toast-notification.show { opacity: 1; transform: translateX(0) scale(1); pointer-events: auto; }
+        
         .main-container { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 800px; padding: 20px; z-index: 10; position: relative; }
         .logo { font-size: 3.5rem; font-weight: 800; margin-bottom: 30px; letter-spacing: -1px; color: var(--text-color); display: flex; }
         body[data-theme="glass"] .logo { text-shadow: 0 4px 10px rgba(255,255,255,0.5); }
         .logo span { display: inline-block; text-shadow: 2px 2px 4px rgba(0,0,0,0.1); }
+        
         .search-wrapper { width: 100%; display: flex; align-items: center; background: var(--input-bg); border: var(--glass-border); border-radius: 40px; padding: 8px 15px; backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); box-shadow: 0 8px 32px var(--shadow-color); transition: all 0.3s ease; z-index: 20; }
         .search-wrapper:focus-within { border-color: var(--accent-color); box-shadow: 0 0 20px var(--accent-color); }
         .engine-select { background: transparent; border: none; color: var(--text-color); font-size: 1rem; padding: 10px; cursor: pointer; outline: none; font-weight: 600; appearance: none; }
@@ -78,7 +116,6 @@
         body[data-theme="glass"] .search-btn { background: transparent; border: 1.5px solid rgba(255, 255, 255, 0.9); color: #1a202c; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
         body[data-theme="glass"] .search-btn:hover { background: rgba(255, 255, 255, 0.2); }
         
-        /* Фикс: обертка для вкладок */
         .inline-bookmarks { width: 100%; max-height: 0; opacity: 0; margin-top: 0; transition: all 0.4s ease; position: relative; z-index: 10; }
         .inline-bookmarks-inner { overflow: hidden; padding: 10px; margin: -10px; }
         body.productivity-mode .inline-bookmarks { max-height: 2000px; opacity: 1; margin-top: 24px; }
@@ -106,6 +143,7 @@
         .pill-btn { background: var(--panel-bg); color: var(--text-color); border: var(--glass-border); padding: 12px 24px; border-radius: 25px; font-size: 1rem; font-weight: 600; cursor: pointer; backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); box-shadow: 0 8px 32px var(--shadow-color); display: flex; align-items: center; gap: 10px; transition: all 0.2s; }
         .pill-btn:hover { box-shadow: 0 0 20px var(--accent-color); border-color: var(--accent-color); transform: translateY(-2px); }
         .pill-btn svg { flex-shrink: 0; }
+        
         .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.2); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; z-index: 1000; opacity: 0; transition: opacity 0.3s; }
         .modal-overlay.active { display: flex; opacity: 1; }
         .modal { background: var(--panel-bg); border: var(--glass-border); border-radius: 30px; width: 90%; max-width: 600px; max-height: 85vh; display: flex; flex-direction: column; backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); box-shadow: 0 20px 50px rgba(0,0,0,0.15); transform: scale(0.9); transition: transform 0.3s; overflow: hidden; }
@@ -179,6 +217,7 @@
         body.only-search-mode .search-wrapper { max-width: 700px; }
         body.zen-mode .logo, body.zen-mode .dynamic-island, body.zen-mode .actions-row, body.zen-mode .theme-toggle, body.zen-mode .footer-credit, body.zen-mode .flashlight, body.zen-mode .toast-notification, body.zen-mode .inline-bookmarks, body.zen-mode .scratchpad { opacity: 0 !important; pointer-events: none !important; transform: translateY(-15px) scale(0.98) !important; }
         body.zen-mode .search-wrapper { box-shadow: 0 0 40px var(--shadow-color), 0 0 0 1px transparent; }
+        
         @media (max-width: 600px) {
             .logo { font-size: 2.5rem; }
             .search-wrapper { flex-direction: row; border-radius: 30px; padding: 5px 7px; gap: 2px; }
@@ -349,7 +388,11 @@
     <!-- === KIZAMIA ECONOMY: ядро + UI (в конце body, до основного скрипта) === -->
 <script src="https://zloba010.github.io/KizamiaEconomy/economy.js"></script>
 <script>
-  window.KIZAMIA_ECONOMY_UI = { mode: 'off', silent: true };
+  window.KIZAMIA_ECONOMY_UI = { 
+    mode: 'off', 
+    silent: true,
+    goldAccents: false 
+  };
 </script>
 <script src="https://zloba010.github.io/KizamiaEconomy/economy-ui.js"></script>
 <script>
@@ -368,8 +411,12 @@
         const greetingToast = document.getElementById('greetingToast');
         const greetingText = document.getElementById('greetingText');
         let is24Hour = true, isAnimating = false;
-        const themes = ['light', 'dark', 'glass'];
-        const themeIcons = ['☀️', '🌙', '💎'];
+        
+        // === KIZAMIA ECONOMY: проверка куплена ли золотая тема ===
+        const hasGold = window.KizamiaEconomy && KizamiaEconomy.hasItem('gold_theme');
+        const themes = hasGold ? ['light', 'dark', 'glass', 'gold'] : ['light', 'dark', 'glass'];
+        const themeIcons = hasGold ? ['☀️', '🌙', '💎', '👑'] : ['☀️', '🌙', '💎'];
+        
         const themeToggleBtn = document.getElementById('themeToggle');
         const themeIconEl = document.getElementById('themeIcon');
         let savedTheme = localStorage.getItem('troubleTabTheme') || 'light';
@@ -429,8 +476,6 @@
             toastTimeout = setTimeout(() => { greetingToast.classList.remove('show'); }, 5000);
         }
         
-        /* === KIZAMIA ECONOMY: приветствие с именем пользователя === */
-        // Если куплено имя — добавляем его в приветствие: "Доброе утро, Иван ☀️"
         function getGreetingBase(period) {
             switch (period) {
                 case 'morning': return 'Доброе утро';
@@ -457,7 +502,6 @@
             if (name) return base + ', ' + name + ' ' + emoji;
             return base + ' ' + emoji;
         }
-        /* === /KIZAMIA ECONOMY === */
         
         function updateGreeting(forceShow = false) {
             const hour = new Date().getHours();
@@ -469,9 +513,7 @@
             const lastPeriod = sessionStorage.getItem('greetingPeriod');
             if (forceShow || lastPeriod !== period) {
                 sessionStorage.setItem('greetingPeriod', period);
-                /* === KIZAMIA ECONOMY: приветствие с именем === */
                 showGreetingToast(buildGreeting(period));
-                /* === /KIZAMIA ECONOMY === */
             }
         }
         
@@ -776,9 +818,6 @@
             if (theme === 'dark') startDust();
         }
 
-        /* === KIZAMIA ECONOMY: начисление за поисковый запрос === */
-        // +5 монет (×2 с бустером) за уникальный запрос. Антифарм: один и тот же
-        // запрос не награждается повторно в течение 30 секунд. Пустой — не награждается.
         function tryRewardSearch(query) {
             try {
                 var E = window.KizamiaEconomy;
@@ -787,21 +826,17 @@
                 if (!q) return;
                 var COOLDOWN_MS = 30 * 1000;
                 var key = 'trouble-tab:search:' + q;
-                // ключ включает текст запроса, поэтому разные запросы не мешают друг другу
                 if (!E.canEarn(key, COOLDOWN_MS)) return;
                 E.addCoins(5, 'trouble-tab:search');
             } catch (e) {
                 console.warn('[KizamiaEconomy] search reward failed:', e);
             }
         }
-        /* === /KIZAMIA ECONOMY === */
 
         function performSearch() {
             const q = searchInput.value.trim();
             if (!q) return;
-            /* === KIZAMIA ECONOMY: начисление за поиск === */
             tryRewardSearch(q);
-            /* === /KIZAMIA ECONOMY === */
             const urlPattern = /^(https?:\/\/)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(\/\S*)?$/i;
             const isLocalhost = /^(https?:\/\/)?localhost(:\d+)?(\/\S*)?$/i.test(q);
             if (urlPattern.test(q) || isLocalhost) {
