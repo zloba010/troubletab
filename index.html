@@ -347,8 +347,12 @@
     </div>
 
     <!-- === KIZAMIA ECONOMY: ядро + UI (в конце body, до основного скрипта) === -->
-    <script src="https://zloba010.github.io/KizamiaEconomy/economy.js"></script>
-    <script src="https://zloba010.github.io/KizamiaEconomy/economy-ui.js"></script>
+<script>
+  window.KIZAMIA_ECONOMY_UI = {
+    mode: 'off',
+    silent: true
+  };
+</script>
     <!-- === /KIZAMIA ECONOMY === -->
 
     <script>
